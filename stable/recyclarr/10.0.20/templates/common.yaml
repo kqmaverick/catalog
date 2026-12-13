@@ -1,0 +1,22 @@
+{{- include "tc.v1.common.loader.init" . -}}
+{{- $pod := .Values.workload.main.podSpec -}}
+{{- $main := $pod.containers.main -}}
+{{- $_ := unset ($pod.initContainers | default dict) "initconfig" -}}
+{{- $_ := unset $main.env "CRON_SCHEDULE" -}}
+{{- $_ := set $main.env "RECYCLARR_API_KEY" (dict "secretKeyRef" (dict "name" "recyclarr-v9-runtime" "key" "api-key" "expandObjectName" false)) -}}
+{{- $probes := dict -}}
+{{- range $name, $path := dict "liveness" "/livez" "readiness" "/readyz" "startup" "/livez" -}}
+  {{- $failures := ternary 72 3 (eq $name "startup") -}}
+  {{- $_ := set $probes $name (dict "enabled" true "type" "http" "port" 7983 "path" $path "spec" (dict "initialDelaySeconds" 0 "failureThreshold" $failures "successThreshold" 1 "timeoutSeconds" 2 "periodSeconds" 5)) -}}
+{{- end -}}
+{{- $_ := set $main "probes" $probes -}}
+{{- $settingsFile := .Values.v9SettingsFile -}}
+{{- if not (has $settingsFile (list "settings.yml" "settings.yaml")) -}}
+  {{- fail "Select the existing Recyclarr settings filename" -}}
+{{- end -}}
+{{- $_ := set .Values.persistence "v9settings" (dict
+    "enabled" true "type" "secret" "objectName" "recyclarr-v9-runtime" "expandObjectName" false
+    "defaultMode" "0440" "readOnly" true
+    "items" (list (dict "key" "settings.yml" "path" "settings.yml"))
+    "targetSelector" (dict "main" (dict "main" (dict "mountPath" (printf "/config/%s" $settingsFile) "subPath" "settings.yml" "readOnly" true)))) -}}
+{{- include "tc.v1.common.loader.apply" . -}}

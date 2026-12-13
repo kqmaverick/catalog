@@ -1,0 +1,23 @@
+image:
+  repository: ghcr.io/linuxserver/librespeed
+  tag: 6.3.2@sha256:6785d114df3659c5ed4b8f6d4ad8d9e62652d09805a6d2b369196480b0489c9b
+  pullPolicy: IfNotPresent
+service:
+  main:
+    ports:
+      main:
+        port: 10016
+        targetPort: 80
+persistence:
+  config:
+    enabled: true
+    mountPath: "/config"
+portal:
+  open:
+    enabled: true
+securityContext:
+  container:
+    readOnlyRootFilesystem: false
+    runAsNonRoot: false
+    runAsUser: 0
+    runAsGroup: 0
