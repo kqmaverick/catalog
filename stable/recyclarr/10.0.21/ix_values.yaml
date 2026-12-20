@@ -49,6 +49,7 @@ webui:
     clientSecretName: recyclarr-oidc
     clientSecretKey: client-secret
     allowedSubject: ''
+    allowedEmail: ''
 ingress:
   main:
     enabled: false

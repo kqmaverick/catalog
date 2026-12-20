@@ -4,7 +4,7 @@
         "supported": true,
         "healthy_error": null,
         "location": "/home/runner/_work/catalog/catalog/stable/recyclarr/10.0.21",
-        "last_update": "2026-12-20 16:12:36",
+        "last_update": "2026-12-20 16:15:59",
         "required_features": [
             "definitions/timezone",
             "normalize/interfaceConfiguration",
@@ -197,7 +197,15 @@
                                                     {
                                                         "variable": "allowedSubject",
                                                         "label": "Allowed OIDC subject (optional)",
-                                                        "description": "Limit sign-in at the identity provider if this field is empty.",
+                                                        "description": "Use either a subject or a verified email. Limit sign-in at the identity provider if both are empty.",
+                                                        "schema": {
+                                                            "type": "string",
+                                                            "default": ""
+                                                        }
+                                                    },
+                                                    {
+                                                        "variable": "allowedEmail",
+                                                        "label": "Allowed verified OIDC email (optional)",
                                                         "schema": {
                                                             "type": "string",
                                                             "default": ""

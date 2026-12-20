@@ -61,8 +61,14 @@
     {{- $secret := required "Recyclarr Web UI requires a client Secret name" $oidc.clientSecretName -}}
     {{- $key := required "Recyclarr Web UI requires a client Secret key" $oidc.clientSecretKey -}}
     {{- $_ := set $env "RECYCLARR_AUTH_OIDC_CLIENT_SECRET" (dict "secretKeyRef" (dict "name" $secret "key" $key "expandObjectName" false)) -}}
+    {{- if and $oidc.allowedSubject $oidc.allowedEmail -}}
+      {{- fail "Set either one Recyclarr OIDC subject or one verified email" -}}
+    {{- end -}}
     {{- with $oidc.allowedSubject -}}
       {{- $_ := set $env "RECYCLARR_AUTH_OIDC_ALLOWED_SUBJECT" . -}}
+    {{- end -}}
+    {{- with $oidc.allowedEmail -}}
+      {{- $_ := set $env "RECYCLARR_AUTH_OIDC_ALLOWED_EMAIL" . -}}
     {{- end -}}
   {{- else if $ingress.enabled -}}
     {{- fail "Enable the Recyclarr Web UI with OIDC before enabling its Main Ingress" -}}

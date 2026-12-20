@@ -4,7 +4,7 @@
         "supported": true,
         "healthy_error": null,
         "location": "/home/runner/_work/catalog/catalog/premium/nextcloud/31.0.36",
-        "last_update": "2026-12-20 16:12:36",
+        "last_update": "2026-12-20 16:15:59",
         "required_features": [
             "definitions/timezone",
             "definitions/certificate",

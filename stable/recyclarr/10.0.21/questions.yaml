@@ -204,7 +204,12 @@ questions:
                         default: client-secret
                     - variable: allowedSubject
                       label: Allowed OIDC subject (optional)
-                      description: Limit sign-in at the identity provider if this field is empty.
+                      description: Use either a subject or a verified email. Limit sign-in at the identity provider if both are empty.
+                      schema:
+                        type: string
+                        default: ""
+                    - variable: allowedEmail
+                      label: Allowed verified OIDC email (optional)
                       schema:
                         type: string
                         default: ""
