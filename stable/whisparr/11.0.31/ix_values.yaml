@@ -1,0 +1,44 @@
+image:
+  repository: ghcr.io/hotio/whisparr
+  pullPolicy: IfNotPresent
+  tag: v3-3.6.5-release.1886@sha256:c1c40f04e7a3079f395286b7fd14dda7c8d6cc3afb75e05111e11bc0e9e4e2de
+securityContext:
+  container:
+    readOnlyRootFilesystem: false
+    runAsGroup: 0
+    runAsUser: 0
+service:
+  main:
+    ports:
+      main:
+        port: 6969
+        protocol: http
+        targetPort: 6969
+persistence:
+  config:
+    enabled: true
+    mountPath: /config
+portal:
+  open:
+    enabled: true
+workload:
+  main:
+    podSpec:
+      containers:
+        main:
+          probes:
+            liveness:
+              enabled: true
+              custom: false
+              type: http
+              path: /ping
+            readiness:
+              enabled: true
+              custom: false
+              type: http
+              path: /ping
+            startup:
+              enabled: true
+              custom: false
+              type: http
+              path: /ping

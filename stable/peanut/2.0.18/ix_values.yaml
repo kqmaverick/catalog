@@ -1,0 +1,45 @@
+image:
+  repository: brandawg93/peanut
+  tag: 6.3.0@sha256:95955adf44deec734469f23f264dd76c4b409da6ab63aa3a570161373acb7003
+  pullPolicy: IfNotPresent
+securityContext:
+  container:
+    readOnlyRootFilesystem: false
+    runAsGroup: 0
+    runAsUser: 0
+service:
+  main:
+    ports:
+      main:
+        port: 10688
+portal:
+  open:
+    enabled: true
+workload:
+  main:
+    podSpec:
+      containers:
+        main:
+          probes:
+            liveness:
+              type: http
+              path: /api/ping
+            readiness:
+              type: http
+              path: /api/ping
+            startup:
+              type: http
+              path: /api/ping
+          env:
+            AUTH_DISABLED: true
+            NUT_HOST: "localhost"
+            NUT_PORT: 3493
+            USERNAME: ""
+            PASSWORD: ""
+            WEB_PORT: "{{ .Values.service.main.ports.main.port }}"
+persistence:
+  config:
+    enabled: true
+    type: pvc
+    mountPath: /config
+    size: 1Gi
