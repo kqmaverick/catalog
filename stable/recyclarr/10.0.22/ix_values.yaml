@@ -1,0 +1,55 @@
+image:
+  pullPolicy: IfNotPresent
+  repository: ghcr.io/recyclarr/recyclarr
+  tag: 9.4.0@sha256:0e9c10b044b092ec5e00bd0fc6b0a31e7b9db6c3d107865cb11cd4564d9a8b6d
+service:
+  main:
+    enabled: false
+    ports:
+      main:
+        enabled: false
+  webui:
+    enabled: false
+    type: ClusterIP
+    targetSelector: main
+    ports:
+      http:
+        enabled: true
+        primary: true
+        port: 7982
+        targetPort: 7982
+        protocol: http
+workload:
+  main:
+    podSpec:
+      containers:
+        main:
+          probes:
+            liveness:
+              enabled: false
+            readiness:
+              enabled: false
+            startup:
+              enabled: false
+          env: {}
+persistence:
+  config:
+    enabled: true
+    mountPath: /config
+    targetSelectAll: true
+portal:
+  open:
+    enabled: false
+v9SettingsFile: settings.yml
+webui:
+  enabled: false
+  oidc:
+    issuer: ''
+    clientID: recyclarr
+    clientSecretName: recyclarr-oidc
+    clientSecretKey: client-secret
+    allowedSubject: ''
+    allowedEmail: ''
+ingress:
+  main:
+    enabled: false
